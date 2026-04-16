@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Miroir Cognitif — FikolasAI</title>
+<meta name="description" content="Un système expert qui analyse ta façon de penser un problème business et te révèle 3 angles morts cognitifs. Par FikolasAI.">
+<meta property="og:title" content="Le Miroir Cognitif — FikolasAI">
+<meta property="og:description" content="Analyse tes angles morts cognitifs en 30 secondes. 25 patterns, 100% autonome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-soft: #4a4540;
+    --ink-whisper: #8a847d;
+    --paper: #f5f1ea;
+    --paper-warm: #ebe5da;
+    --paper-deep: #e0d9ca;
+    --accent-coral: #c74a2b;
+    --accent-teal: #0f6e56;
+    --accent-amber: #b27a1f;
+    --accent-purple: #534ab7;
+    --line: rgba(26, 24, 20, 0.12);
+    --line-strong: rgba(26, 24, 20, 0.25);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f0ebe1;
+      --ink-soft: #bab3a6;
+      --ink-whisper: #827c72;
+      --paper: #1a1814;
+      --paper-warm: #221f1a;
+      --paper-deep: #2a2620;
+      --line: rgba(240, 235, 225, 0.12);
+      --line-strong: rgba(240, 235, 225, 0.25);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif { font-family: 'Fraunces', serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* HEADER ÉDITORIAL */
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-whisper);
+  }
+  .brand-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--accent-coral);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-coral);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+    font-variation-settings: "opsz" 144;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent-coral);
+  }
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 560px;
+    line-height: 1.5;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-whisper);
+  }
+  .meta-row span::before {
+    content: "→";
+    margin-right: 6px;
+    color: var(--accent-coral);
+  }
+
+  /* INPUT SECTION */
+  .input-section {
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .input-section::before {
+    content: "01";
+    position: absolute;
+    top: -1px; left: -1px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    letter-spacing: 2px;
+  }
+  .input-section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .input-section p {
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 1rem;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--accent-coral); }
+  textarea::placeholder {
+    color: var(--ink-whisper);
+    font-style: italic;
+  }
+
+  button.primary {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    position: relative;
+  }
+  button.primary:hover {
+    background: var(--accent-coral);
+    transform: translateY(-1px);
+  }
+  button.primary:active { transform: translateY(0); }
+  button.primary .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.2s;
+  }
+  button.primary:hover .arrow { transform: translateX(4px); }
+
+  .error-box {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: rgba(199, 74, 43, 0.1);
+    border-left: 3px solid var(--accent-coral);
+    color: var(--accent-coral);
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  /* RESULTS */
+  .results { display: none; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .diagnostic {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .diagnostic::before {
+    content: "02";
+    position: absolute;
+    top: -1px; left: -1px;
+    background: var(--accent-coral);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    letter-spacing: 2px;
+  }
+  .diagnostic .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245, 241, 234, 0.6);
+    margin-bottom: 0.75rem;
+  }
+  .diagnostic .text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .blindspot {
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .blindspot:hover { transform: translateX(4px); }
+  .blindspot::before {
+    position: absolute;
+    top: -1px; left: -1px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    letter-spacing: 2px;
+    color: var(--paper);
+  }
+  .blindspot-1::before { content: "A"; background: var(--accent-coral); }
+  .blindspot-2::before { content: "B"; background: var(--accent-teal); }
+  .blindspot-3::before { content: "C"; background: var(--accent-amber); }
+
+  .pattern-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 1rem;
+  }
+  .pattern-1 { background: rgba(199, 74, 43, 0.12); color: var(--accent-coral); }
+  .pattern-2 { background: rgba(15, 110, 86, 0.12); color: var(--accent-teal); }
+  .pattern-3 { background: rgba(178, 122, 31, 0.12); color: var(--accent-amber); }
+
+  .confidence {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-left: 8px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .blindspot h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+  }
+  .blindspot .description {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .markers {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--ink-whisper);
+    margin-bottom: 1rem;
+  }
+  .markers code {
+    background: var(--paper-deep);
+    padding: 2px 8px;
+    margin-right: 6px;
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  .questions {
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+  }
+  .question {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--ink);
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .question:last-child { border-bottom: none; }
+  .question::before {
+    content: "?";
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--accent-coral);
+    margin-right: 10px;
+    font-style: normal;
+  }
+
+  /* NOTES SECTION (fin) */
+  .notes {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--ink-whisper);
+    line-height: 1.8;
+  }
+  .notes strong { color: var(--ink); }
+
+  .action-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  button.secondary {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.85rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button.secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* FOOTER BRAND */
+  footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-whisper);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer a { color: var(--accent-coral); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* Decorative marginalia */
+  .marginalia {
+    position: absolute;
+    top: 2rem;
+    right: -2rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink-whisper);
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .marginalia { display: block; }
+  }
+
+  /* Print-ready */
+  @media print {
+    body { background: white; }
+    button, .action-row { display: none; }
+    .input-section { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="brand">
+      <span><span class="brand-dot"></span>FikolasAI · Le Miroir Cognitif</span>
+      <span>v1.0 · 2026</span>
+    </div>
+    <div class="eyebrow">Système expert · 25 patterns cognitifs</div>
+    <h1>Le miroir <em>cognitif</em></h1>
+    <p class="subtitle">Décris un problème business. L'outil te révèle <em>comment tu le penses</em> — et les angles morts que tu ne vois pas.</p>
+    <div class="meta-row">
+      <span>100% autonome</span>
+      <span>Analyse instantanée</span>
+      <span>Sans compte ni API</span>
+    </div>
+  </header>
+
+  <!-- SECTION INPUT -->
+  <section class="input-section">
+    <h2>Ton problème, tel que tu le formules</h2>
+    <p>Écris-le naturellement, en 2 à 4 phrases. L'analyse porte sur ta façon de le dire, pas sur ce que tu cherches à résoudre.</p>
+    <textarea id="problem" placeholder="Ex: Je galère à vendre mes formations IA. Les prospects sont intéressés en call mais ne signent pas. Je pense que c'est mon pricing mais je ne suis pas sûr..."></textarea>
+    <button class="primary" id="analyze-btn">
+      Révéler les angles morts <span class="arrow">→</span>
+    </button>
+    <div class="error-box" id="error"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results" id="results"></section>
+
+  <footer>
+    <div>© 2026 FikolasAI · Cyril Chollet · Nomad Office IA</div>
+    <div><a href="https://fikolasai.com">fikolasai.com</a></div>
+  </footer>
+
+</div>
+
+<script>
+// =======================================================================
+// BIBLIOTHÈQUE DE 25 PATTERNS COGNITIFS
+// Rédigée par Claude Opus 4.7 · avril 2026
+// =======================================================================
+const PATTERNS = [
+  {
+    id: 'confusion-cause-symptome',
+    pattern: 'Confusion cause / symptôme',
+    title: 'Tu traites le symptôme visible, pas la cause profonde',
+    description: "Ta formulation pointe un effet final (pricing, closing, délais) mais ton langage trahit que la vraie cause est en amont. Quand on bloque sur un symptôme, on boucle sans progresser.",
+    triggers: ['pricing', 'prix', 'closing', 'signer', 'signent', 'conversion', 'délai', 'retard', 'ne marche pas', 'ne fonctionne pas', 'problème avec', 'galère', 'blocage'],
+    questions: [
+      "Si demain ton pricing était parfait, qu'est-ce qui bloquerait encore ?",
+      "Quelle étape AVANT ce symptôme n'as-tu jamais vraiment interrogée ?",
+      "Qu'est-ce que ce problème te permet d'éviter de regarder ?",
+      "Si un expert neutre regardait ton funnel, pointerait-il le même endroit que toi ?"
+    ]
+  },
+  {
+    id: 'sur-attribution-soi',
+    pattern: 'Sur-attribution à soi-même',
+    title: "Tu te mets au centre d'un problème qui ne te concerne pas",
+    description: "Ton usage du 'je' et des marqueurs de responsabilité personnelle ('je pense que', 'c'est moi qui', 'je n'arrive pas') indique que tu internalises un problème qui est peut-être structurel, contextuel ou lié à l'autre partie.",
+    triggers: ['je pense que', 'je crois que', "je n'arrive pas", 'je me demande', 'je ne sais pas', "c'est moi", 'ma faute', 'mon problème', 'je dois', 'je devrais'],
+    questions: [
+      "Quelle part du problème n'est PAS sous ton contrôle ?",
+      "Si ce n'était pas de ta faute, à quoi ressemblerait l'explication ?",
+      "Quels signaux as-tu ignorés sur l'autre partie ou le contexte ?",
+      "Un pair avec ton expertise aurait-il le même problème dans ce contexte ?"
+    ]
+  },
+  {
+    id: 'biais-confirmation-hypothese',
+    pattern: 'Biais de confirmation sur une hypothèse',
+    title: "Tu as déjà l'hypothèse et tu cherches à la confirmer",
+    description: "Des formulations comme 'je pense que c'est X' suivies de doute ('mais je ne suis pas sûr') montrent que tu as une théorie préférée. Le risque : tu vas collecter les preuves qui la confirment et ignorer celles qui la contredisent.",
+    triggers: ["je pense que c'est", "je crois que c'est", "c'est sûrement", "c'est probablement", 'à mon avis', 'ça doit être', 'mais je ne suis pas sûr', 'peut-être que'],
+    questions: [
+      "Quelle hypothèse opposée serait aussi compatible avec les faits ?",
+      "Quelle preuve te ferait abandonner ton hypothèse actuelle ?",
+      "As-tu testé l'hypothèse que tu juges la MOINS probable ?",
+      "Si un sceptique bienveillant démontait ta théorie, quel angle prendrait-il ?"
+    ]
+  },
+  {
+    id: 'negligence-marche',
+    pattern: 'Négligence du contexte marché',
+    title: 'Tu analyses ton offre en vase clos',
+    description: "Aucune mention de concurrence, d'alternatives, de substituts ou de signaux marché. Quand on raisonne sans contexte externe, on confond ses propres choix avec des invariants.",
+    triggers: ['mon offre', 'mon produit', 'ma formation', 'mon service', 'mes prospects', 'mes clients'],
+    noTriggers: ['concurrent', 'marché', 'alternative', 'comparé', 'versus', 'contre'],
+    questions: [
+      "Quel est le substitut gratuit ou 10x moins cher de ton offre ?",
+      "Pourquoi tes prospects ne font rien du tout, plutôt que d'acheter ailleurs ?",
+      "Quelle tendance marché rend ton problème plus ou moins grave en 2026 ?",
+      "Si tu étais le client, quelles 3 alternatives comparerais-tu avant de te décider ?"
+    ]
+  },
+  {
+    id: 'faux-binaire',
+    pattern: 'Piège du faux binaire',
+    title: 'Tu penses en "soit / soit" là où il y a un spectre',
+    description: "Tu formules le problème comme un choix entre deux options, alors que le monde réel offre un continuum ou une troisième voie. Le binaire bloque la créativité et simplifie à outrance.",
+    triggers: ['soit', 'ou bien', 'ou alors', 'faut choisir', 'dilemme', 'entre X et Y', 'ou je'],
+    questions: [
+      "Quelle troisième voie intègre les deux options ?",
+      "Et si tu faisais les deux en séquence plutôt qu'en choix ?",
+      "Qu'est-ce qui te force à choisir binairement ? Une vraie contrainte ou une habitude ?",
+      "Quel 'et' pourrait remplacer ton 'ou' ?"
+    ]
+  },
+  {
+    id: 'sunk-cost',
+    pattern: 'Coûts irrécupérables (sunk cost)',
+    title: 'Tu défends ce que tu as déjà investi, pas ce qui marche',
+    description: "Tes références à l'énergie/temps/argent déjà engagés suggèrent que tu évalues la décision future à l'aune du passé. Or ce qui est déjà dépensé ne devrait peser en rien dans le choix à venir.",
+    triggers: ["j'ai déjà investi", "j'ai passé", 'ça fait des mois', 'ça fait des années', "j'ai mis du temps", "j'ai dépensé", 'après tout ce temps', "beaucoup d'énergie"],
+    questions: [
+      "Si tu partais de zéro aujourd'hui, ferais-tu le même choix ?",
+      "Quelle décision prendrais-tu si ton investissement passé n'existait pas ?",
+      "Qu'est-ce que tu espères récupérer en continuant — est-ce réaliste ?",
+      "À quel moment précis arrêterais-tu ? Définis un vrai seuil d'arrêt."
+    ]
+  },
+  {
+    id: 'imprecision-public',
+    pattern: 'Imprécision sur le public cible',
+    title: 'Tu parles de "mes prospects" comme d\'un bloc homogène',
+    description: "Tu utilises des catégories larges ('les clients', 'les prospects', 'les gens', 'le marché') qui masquent une hétérogénéité réelle. Les bons diagnostics viennent de la segmentation fine.",
+    triggers: ['les prospects', 'les clients', 'les gens', 'tout le monde', 'personne', 'le marché', 'mes clients', 'les entreprises'],
+    questions: [
+      "Si tu devais définir 3 sous-segments précis, quels seraient-ils ?",
+      "Lequel de ces sous-segments performe VRAIMENT bien, et pourquoi lui ?",
+      "À qui ton offre est-elle objectivement PAS faite ?",
+      "Quel segment cherches-tu à séduire alors qu'il n'est pas ton vrai marché ?"
+    ]
+  },
+  {
+    id: 'manque-donnees',
+    pattern: 'Raisonnement sans données',
+    title: 'Tu diagnostiques avec ton ressenti, pas avec des chiffres',
+    description: "Ton langage est qualitatif ('j'ai l'impression', 'ça semble', 'je sens que') alors que le problème a des métriques possibles. Le ressenti est précieux, mais sans chiffres il amplifie les biais.",
+    triggers: ["j'ai l'impression", 'il me semble', 'ça semble', 'je sens que', 'je trouve que', 'apparemment', 'on dirait que'],
+    questions: [
+      "Quelle est la métrique précise qui valide ou invalide ton diagnostic ?",
+      "Si tu devais prouver ton intuition en 3 chiffres, lesquels ?",
+      "Quel A/B test simple ferait tomber tes hypothèses en 7 jours ?",
+      "Qu'est-ce qui te manque : de la donnée, ou la volonté de la regarder ?"
+    ]
+  },
+  {
+    id: 'perfectionnisme-action',
+    pattern: 'Perfectionnisme bloquant',
+    title: 'Tu cherches LA solution avant de bouger',
+    description: "Tes formulations de recherche ('je cherche à savoir', 'je veux comprendre avant de') révèlent une volonté de tout résoudre en tête avant d'agir. Pourtant, le réel est le seul révélateur fiable.",
+    triggers: ['je cherche à savoir', 'je veux comprendre', 'je veux être sûr', 'avant de me lancer', 'avant de', 'je voudrais d\'abord', 'pas encore prêt'],
+    questions: [
+      "Quelle version 'imparfaite' pourrais-tu tester cette semaine ?",
+      "Qu'est-ce qui te fait croire que la réponse viendra de la réflexion, pas de l'action ?",
+      "Quel est le coût réel d'un test raté, comparé au coût de l'immobilisme ?",
+      "Si tu devais bouger demain avec 40% d'informations, que ferais-tu ?"
+    ]
+  },
+  {
+    id: 'ancrage-identite',
+    pattern: 'Ancrage identitaire',
+    title: 'Tu défends une identité, pas une stratégie',
+    description: "Ton usage de 'je suis X' ou 'je ne suis pas Y' suggère que le problème touche à ton identité professionnelle, pas juste à une tactique. Les décisions business qui entrent en conflit avec l'identité sont les plus dures à prendre.",
+    triggers: ['je suis un', 'je suis une', 'je ne suis pas', "c'est pas mon style", "c'est pas moi", 'ça me ressemble pas', 'je préfère', 'moi je'],
+    questions: [
+      "Quelle identité protèges-tu en refusant cette option ?",
+      "Si tu n'avais PAS cette identité, que ferais-tu objectivement ?",
+      "Ton identité t'aide-t-elle, ou te protège-t-elle d'un changement nécessaire ?",
+      "Quelle version future de toi pourrait intégrer ce que tu refuses aujourd'hui ?"
+    ]
+  },
+  {
+    id: 'biais-disponibilite',
+    pattern: 'Biais de disponibilité',
+    title: 'Tu généralises à partir des cas les plus récents ou vifs',
+    description: "Tu t'appuies sur des exemples mémorables (un prospect difficile, un projet raté) sans pondérer leur représentativité. Les cas vifs dominent le raisonnement au détriment de la base statistique.",
+    triggers: ['récemment', "l'autre jour", 'la dernière fois', 'un client m\'a dit', "j'ai eu un cas", 'y a pas longtemps'],
+    questions: [
+      "Ce cas récent est-il représentatif, ou exceptionnel ?",
+      "Que disent les 20 cas précédents, pas juste les 2 derniers ?",
+      "Si tu mettais cette histoire de côté, ton diagnostic changerait-il ?",
+      "Quel événement positif récent oublies-tu de peser dans ta réflexion ?"
+    ]
+  },
+  {
+    id: 'confusion-vouloir-devoir',
+    pattern: 'Confusion vouloir / devoir',
+    title: 'Tu confonds ce que tu veux avec ce que tu penses devoir',
+    description: "Tes 'je dois', 'il faudrait', 'je devrais' cachent une tension entre désir réel et injonction (interne ou externe). Cette confusion pollue toute décision tant qu'elle n'est pas tranchée.",
+    triggers: ['je dois', 'il faut', 'il faudrait', 'je devrais', 'je suis censé', 'on m\'a dit', 'logiquement'],
+    questions: [
+      "Qui a décidé que tu devais faire ça ? Toi, ou une voix extérieure ?",
+      "Si personne ne te jugeait, ferais-tu la même chose ?",
+      "Quelle est la version 'je veux' plutôt que 'je dois' de ton problème ?",
+      "Qu'est-ce qui arriverait si tu désobéissais à cette injonction ?"
+    ]
+  },
+  {
+    id: 'overplanning',
+    pattern: 'Sur-planification',
+    title: "Tu prépares à l'infini plutôt que d'exposer au réel",
+    description: "Ton langage tourne autour de la structure, du plan, de l'organisation, de la préparation. La planification devient un refuge contre le feedback du terrain.",
+    triggers: ['je prépare', 'je structure', 'mon plan', 'organiser', 'planifier', 'préparer avant', 'mettre en place', 'cadrer'],
+    questions: [
+      "À partir de quel niveau de plan aurais-tu assez pour agir ?",
+      "Quelle donnée terrain remplacerait 10 heures de planification ?",
+      "Quel prix payes-tu à rester en préparation permanente ?",
+      "Si tu devais lancer dans 48h avec ce que tu as, ça donnerait quoi ?"
+    ]
+  },
+  {
+    id: 'identification-solution',
+    pattern: 'Identification prématurée à la solution',
+    title: "Tu es déjà amoureux d'une solution spécifique",
+    description: "Tu parles de ton outil, ta méthode ou ton approche comme d'une donnée acquise. Le vrai travail stratégique commence par interroger la solution, pas par l'optimiser.",
+    triggers: ['avec mon outil', 'ma méthode', 'mon approche', 'ma solution', 'mon process', 'mon framework', 'ma technique'],
+    questions: [
+      "Si tu n'avais pas cette solution, comment résoudrais-tu le problème ?",
+      "Ton outil résout-il le vrai problème, ou un problème voisin plus facile ?",
+      "Quelles 3 solutions radicalement différentes n'as-tu pas envisagées ?",
+      "Es-tu attaché à la solution parce qu'elle marche, ou parce que c'est la tienne ?"
+    ]
+  },
+  {
+    id: 'absence-urgence',
+    pattern: "Absence d'urgence définie",
+    title: "Tu n'as pas d'horizon qui force la décision",
+    description: "Aucune échéance, deadline ou conséquence datée dans ta formulation. Sans urgence définie, tous les arbitrages deviennent équivalents et rien ne tranche.",
+    triggers: [],
+    noTriggers: ['avant', "d'ici", 'dans', 'deadline', 'échéance', 'urgence', 'dernier délai', 'fin du mois', "fin de l'année"],
+    questions: [
+      "Quelle est ta vraie deadline — celle qui ferait mal si tu la ratais ?",
+      "Que se passe-t-il si tu ne résous rien pendant 6 mois ?",
+      "Qu'est-ce qui t'empêche de mettre un deadline réel dès maintenant ?",
+      "Si tu avais 30 jours max, qu'arrêterais-tu de faire pour te concentrer ?"
+    ]
+  },
+  {
+    id: 'theorisation-excessive',
+    pattern: 'Théorisation excessive',
+    title: 'Tu conceptualises au lieu de raconter',
+    description: "Ton problème est formulé en termes abstraits ('stratégie', 'positionnement', 'vision') sans cas concret. L'abstraction masque souvent l'absence de situation réelle précise à résoudre.",
+    triggers: ['stratégie', 'positionnement', 'vision', 'concept', 'paradigme', 'approche globale', 'méthodologie', 'framework'],
+    questions: [
+      "Raconte-moi UNE situation concrète vécue cette semaine qui illustre le problème.",
+      "Quel client précis, à quel moment précis, a vécu ce problème ?",
+      "Si tu retirais tous les mots abstraits, que resterait-il ?",
+      "Quel exemple réel invalide ou confirme ta théorie ?"
+    ]
+  },
+  {
+    id: 'vision-tunnel-echec',
+    pattern: "Tunnel sur l'échec",
+    title: 'Tu vois ce qui ne marche pas et pas ce qui marche',
+    description: "Ton focus exclusif sur le problème invisibilise tes propres succès actuels. Analyser ce qui marche DÉJÀ est souvent plus productif que disséquer ce qui échoue.",
+    triggers: ['ne marche pas', 'échoue', 'échec', 'raté', 'foiré', 'plante', 'bloque', 'galère', 'difficulté'],
+    questions: [
+      "Quels clients achètent DÉJÀ sans problème ? Qu'ont-ils en commun ?",
+      "Quelle partie de ton système fonctionne parfaitement aujourd'hui ?",
+      "Si tu devais reproduire tes succès plutôt que corriger tes échecs, tu ferais quoi ?",
+      "Qu'est-ce qui marche tellement bien que tu as cessé de le remarquer ?"
+    ]
+  },
+  {
+    id: 'projection-extrapolation',
+    pattern: 'Extrapolation abusive',
+    title: "Tu tires de grandes conclusions de petits échantillons",
+    description: "Tu sembles conclure sur un pattern global à partir de peu de cas. Trois 'non' consécutifs ne font pas une tendance.",
+    triggers: ['toujours', 'jamais', 'tout le monde', 'personne', 'systématiquement', 'à chaque fois', 'tous les', 'aucun'],
+    questions: [
+      "Sur combien de cas exactement bases-tu ta conclusion ?",
+      "Combien de cas te faudrait-il pour trancher rigoureusement ?",
+      "Quels contre-exemples minimises-tu ou oublies-tu ?",
+      "Ta généralisation survit-elle à l'examen des 5 derniers cas précis ?"
+    ]
+  },
+  {
+    id: 'pouvoir-externalise',
+    pattern: 'Pouvoir externalisé',
+    title: "Tu attends qu'un facteur externe change pour agir",
+    description: "Tes 'quand j'aurai', 'dès que X', 'si seulement' placent la clé du problème hors de ton contrôle immédiat. Tant que tu attends, tu n'agis pas.",
+    triggers: ["quand j'aurai", 'dès que', 'si seulement', 'une fois que', 'le jour où', 'il faudrait que le marché', 'si les clients', "si on avait"],
+    questions: [
+      "Quelle petite action reprend du pouvoir aujourd'hui, sans attendre ?",
+      "Que fais-tu pendant que tu attends que la condition arrive ?",
+      "Et si la condition n'arrivait jamais, ferais-tu toujours rien ?",
+      "Quel est le 1% du problème que tu contrôles à 100% ?"
+    ]
+  },
+  {
+    id: 'confusion-activite-resultat',
+    pattern: 'Confusion activité / résultat',
+    title: 'Tu mesures ton effort, pas ton impact',
+    description: "Tu parles de ce que tu fais ('je publie', 'je prospecte', 'je teste') sans relier à des résultats mesurables. L'activité sans outcome est souvent un opium rassurant.",
+    triggers: ['je publie', 'je prospecte', 'je teste', 'je bosse sur', 'je travaille beaucoup', 'je fais plein de', "je m'active", "j'enchaîne"],
+    questions: [
+      "Quel résultat précis chaque activité est-elle censée produire ?",
+      "Si tu retirais cette activité demain, qu'est-ce qui manquerait vraiment ?",
+      "Quelle activité abandonnerais-tu si elle n'avait AUCUN impact mesurable ?",
+      "Tu es en mouvement, mais es-tu en progrès ?"
+    ]
+  },
+  {
+    id: 'demande-validation-deguisee',
+    pattern: 'Demande de validation déguisée',
+    title: 'Tu cherches un avis, pas une analyse',
+    description: "Le ton de ta formulation ressemble plus à une demande implicite de validation qu'à une vraie question ouverte. Ton problème semble déjà tranché dans ta tête.",
+    triggers: ['qu\'en penses-tu', 'je me trompe', "j'ai raison", "n'est-ce pas", "c'est logique", "c'est pas bête", 'non ?', 'je me dis que'],
+    questions: [
+      "Cherches-tu un conseil, ou une confirmation ?",
+      "Quelle réponse ne veux-tu PAS entendre ?",
+      "Si je te dis que ton raisonnement est faux, quelle partie serait la plus dure à accepter ?",
+      "Qu'est-ce qui changerait concrètement selon l'avis reçu ?"
+    ]
+  },
+  {
+    id: 'manque-feedback-loop',
+    pattern: 'Absence de boucle de feedback',
+    title: "Tu n'as pas de mécanisme pour apprendre de tes tentatives",
+    description: "Ton langage décrit des actions mais pas comment tu captures ce qu'elles t'apprennent. Sans boucle de feedback, tu répètes les mêmes choix sans accumuler de savoir.",
+    triggers: ["j'ai essayé", "ça n'a pas marché", "j'ai tenté", "j'ai fait plusieurs", 'plusieurs fois'],
+    questions: [
+      "Qu'as-tu précisément APPRIS de chaque tentative passée ?",
+      "Où est documenté ce que tu as découvert ?",
+      "Quelle question différente poses-tu à ta 2e tentative par rapport à la 1re ?",
+      "Si tu as essayé 3 fois sans apprendre, que te manque-t-il : des essais ou une méthode d'observation ?"
+    ]
+  },
+  {
+    id: 'piege-pricing',
+    pattern: 'Biais du pricing comme explication universelle',
+    title: "Tu attribues au prix ce qui relève d'ailleurs",
+    description: "'Le prix' est le symptôme le plus accessible à verbaliser, donc le plus invoqué. Dans 70% des cas business, la vraie cause est : valeur perçue, confiance, timing, ou positionnement.",
+    triggers: ["c'est le prix", 'mon pricing', 'trop cher', 'pas assez cher', 'question de prix', 'problème de prix', 'cost'],
+    questions: [
+      "Si ton prix était divisé par 2, le problème disparaîtrait-il VRAIMENT ?",
+      "Tes prospects disent-ils 'trop cher' ou 'pas assez de valeur pour ce prix' ?",
+      "Quel concurrent vend plus cher et signe quand même ? Pourquoi ?",
+      "Sur quels critères tranchent réellement tes prospects — prix ou confiance ?"
+    ]
+  },
+  {
+    id: 'solo-tunnel',
+    pattern: 'Tunnel de fondateur solo',
+    title: 'Tu raisonnes seul sur un problème qui demande du contradictoire',
+    description: "Formulations introspectives ('je me demande', 'je réfléchis', 'je me dis') sans mention d'avis externe. Le tunnel solo est le piège numéro un des entrepreneurs indépendants.",
+    triggers: ['je me demande', 'je réfléchis', 'je me dis', 'je me questionne', 'en pensant à', 'en y réfléchissant'],
+    questions: [
+      "Qui t'a contredit récemment sur ce sujet, et qu'as-tu fait de cette contradiction ?",
+      "À qui précisément peux-tu montrer ton raisonnement pour qu'on le casse ?",
+      "Quand as-tu testé ton diagnostic auprès de 3 personnes non-complaisantes ?",
+      "Ton problème est-il un vrai problème, ou une obsession personnelle ?"
+    ]
+  },
+  {
+    id: 'scalabilite-prematuree',
+    pattern: 'Obsession de scalabilité prématurée',
+    title: "Tu optimises pour 1000 clients alors que tu n'en as pas 10",
+    description: "Tu parles d'automatisation, de systèmes, de processus avant d'avoir stabilisé ton offre sur quelques clients réels. La scalabilité vient APRÈS la reproductibilité.",
+    triggers: ['scaler', 'automatiser', 'industrialiser', 'systématiser', 'processus', 'à grande échelle', 'automatisation', 'scale'],
+    questions: [
+      "As-tu déjà servi 5 clients à la main avec excellence ?",
+      "Ce que tu veux automatiser fonctionne-t-il seulement de façon manuelle ?",
+      "Pourquoi automatiser maintenant, plutôt que d'abord répéter 10 fois ?",
+      "Quelle preuve as-tu qu'il y a un pattern reproductible à automatiser ?"
+    ]
+  }
+];
+
+// =======================================================================
+// MOTEUR DE MATCHING
+// =======================================================================
+function normalize(text) {
+  return text.toLowerCase()
+    .replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i')
+    .replace(/[ôö]/g, 'o').replace(/[ûüù]/g, 'u').replace(/[ç]/g, 'c');
+}
+
+function scorePattern(text, pattern) {
+  const normText = normalize(text);
+  let score = 0;
+  let matches = [];
+
+  if (pattern.triggers && pattern.triggers.length) {
+    pattern.triggers.forEach(trigger => {
+      if (normText.includes(normalize(trigger))) {
+        score += 2;
+        matches.push(trigger);
+      }
+    });
+  }
+
+  if (pattern.noTriggers && pattern.noTriggers.length) {
+    let allAbsent = true;
+    pattern.noTriggers.forEach(anti => {
+      if (normText.includes(normalize(anti))) allAbsent = false;
+    });
+    if (allAbsent && (!pattern.triggers || pattern.triggers.length === 0)) {
+      score += 3;
+    } else if (allAbsent && score > 0) {
+      score += 1;
+    } else if (!allAbsent && (!pattern.triggers || pattern.triggers.length === 0)) {
+      score = 0;
+    }
+  }
+
+  return { score, matches };
+}
+
+function pickQuestions(pattern, count) {
+  const shuffled = [...pattern.questions].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, Math.min(count, pattern.questions.length));
+}
+
+function confidenceLabel(score) {
+  if (score >= 6) return { icon: '✅', label: 'Confiance élevée' };
+  if (score >= 3) return { icon: '⚠️', label: 'Confiance moyenne' };
+  return { icon: '◌', label: 'Signal faible' };
+}
+
+function analyze(text) {
+  const scored = PATTERNS.map(p => {
+    const { score, matches } = scorePattern(text, p);
+    return { pattern: p, score, matches };
+  }).filter(s => s.score > 0);
+
+  scored.sort((a, b) => b.score - a.score);
+
+  if (scored.length < 3) {
+    const fallback = ['confusion-cause-symptome', 'manque-donnees', 'solo-tunnel', 'negligence-marche'];
+    fallback.forEach(id => {
+      if (scored.length >= 3) return;
+      if (!scored.find(s => s.pattern.id === id)) {
+        const p = PATTERNS.find(x => x.id === id);
+        if (p) scored.push({ pattern: p, score: 1, matches: [] });
+      }
+    });
+  }
+
+  return scored.slice(0, 3);
+}
+
+function buildDiagnostic(results) {
+  const top = results[0].pattern;
+  if (results[0].score >= 6) return `Ton raisonnement est dominé par un schéma : « ${top.pattern.toLowerCase()} ». C'est le nœud central.`;
+  if (results[0].score >= 3) return `Plusieurs biais se combinent dans ta formulation. Le plus présent : « ${top.pattern.toLowerCase()} ».`;
+  return `Ta formulation est brève ou neutre ; l'analyse pointe des zones d'ombre plutôt que des biais marqués.`;
+}
+
+// =======================================================================
+// RENDERING
+// =======================================================================
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(diagnostic, analysis) {
+  let html = `
+    <div class="diagnostic">
+      <div class="label">Diagnostic cognitif</div>
+      <div class="text">${escapeHtml(diagnostic)}</div>
+    </div>
+  `;
+
+  analysis.forEach((item, i) => {
+    const idx = i + 1;
+    const bs = item.pattern;
+    const conf = confidenceLabel(item.score);
+    const questions = pickQuestions(bs, 3);
+
+    html += `
+      <div class="blindspot blindspot-${idx}">
+        <div>
+          <span class="pattern-tag pattern-${idx}">${escapeHtml(bs.pattern)}</span>
+          <span class="confidence">${conf.icon} ${escapeHtml(conf.label)}</span>
+        </div>
+        <h3>${escapeHtml(bs.title)}</h3>
+        <p class="description">${escapeHtml(bs.description)}</p>
+    `;
+
+    if (item.matches.length) {
+      html += `<div class="markers">Marqueurs détectés : ${item.matches.slice(0, 4).map(m => `<code>${escapeHtml(m)}</code>`).join('')}</div>`;
+    }
+
+    html += `<div class="questions">`;
+    questions.forEach(q => {
+      html += `<div class="question">${escapeHtml(q)}</div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  html += `
+    <div class="action-row">
+      <button class="secondary" onclick="resetForm()">← Nouveau problème</button>
+      <button class="secondary" onclick="window.print()">Imprimer l'analyse</button>
+    </div>
+    <div class="notes">
+      <strong>À propos de ce miroir.</strong> 25 patterns cognitifs, analyse locale instantanée, zéro donnée envoyée sur Internet. Rédigé pour les entrepreneurs, formateurs, consultants et PM qui veulent débloquer leur raisonnement stratégique.<br>
+      <strong>Pour aller plus loin.</strong> Copie le diagnostic et discute-le avec Claude, ChatGPT ou un pair de confiance. Le miroir n'est qu'un déclencheur — l'exploration vient après.
+    </div>
+  `;
+
+  return html;
+}
+
+function resetForm() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('results').innerHTML = '';
+  document.querySelector('.input-section').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('analyze-btn').addEventListener('click', () => {
+  const problem = document.getElementById('problem').value.trim();
+  const errorBox = document.getElementById('error');
+  const results = document.getElementById('results');
+
+  if (problem.length < 20) {
+    errorBox.textContent = "Décris ton problème un peu plus (au moins 20 caractères).";
+    errorBox.style.display = 'block';
+    return;
+  }
+
+  errorBox.style.display = 'none';
+  const analysis = analyze(problem);
+  const diagnostic = buildDiagnostic(analysis);
+
+  results.innerHTML = render(diagnostic, analysis);
+  results.style.display = 'block';
+  document.querySelector('.input-section').style.display = 'none';
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+</script>
+</body>
+</html>
